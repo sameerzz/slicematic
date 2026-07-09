@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ash text-paper antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(196, 71, 45, 0.14), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(240, 179, 87, 0.1), transparent 28%),
+    linear-gradient(180deg, #181411 0%, #111111 100%);
+}
+
+a {
+  @apply transition-colors;
+}
+
+::selection {
+  background: rgba(240, 179, 87, 0.35);
+}
