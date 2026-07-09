@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { parseMenuFiles } from "../lib/menu";
+import { parseMenuFiles } from "./menu-files";
 
 async function main() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
