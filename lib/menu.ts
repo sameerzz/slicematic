@@ -1,8 +1,10 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { createClient } from "@supabase/supabase-js";
 
 import { MenuCatalog, MenuCategory, MenuItem } from "@/lib/types";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseAnonKey, getSupabaseUrl } from "@/lib/supabase/config";
 
 const MENU_FILES: Array<{ category: MenuCategory; file: string }> = [
   { category: "base", file: "Types_of_Base.txt" },
@@ -62,7 +64,11 @@ export async function parseMenuFiles(): Promise<MenuCatalog> {
 }
 
 export async function getMenuCatalog(): Promise<MenuCatalog> {
-  const supabase = getSupabaseAdminClient();
+  const adminClient = getSupabaseAdminClient();
+  const publicUrl = getSupabaseUrl();
+  const publicKey = getSupabaseAnonKey();
+  const publicClient = publicUrl && publicKey ? createClient(publicUrl, publicKey) : null;
+  const supabase = adminClient ?? publicClient;
 
   if (supabase) {
     const { data, error } = await supabase
@@ -78,6 +84,10 @@ export async function getMenuCatalog(): Promise<MenuCatalog> {
         toppings: data.filter((item) => item.category === "topping")
       } as MenuCatalog;
     }
+  }
+
+  if (process.env.VERCEL || process.env.NODE_ENV === "production") {
+    return { bases: [], pizzas: [], toppings: [] };
   }
 
   return parseMenuFiles();

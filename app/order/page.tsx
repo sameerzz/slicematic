@@ -1,6 +1,8 @@
 import { OrderFlow } from "@/components/order-flow";
 import { getMenuCatalog } from "@/lib/menu";
 
+export const dynamic = "force-dynamic";
+
 export default async function OrderPage() {
   const catalog = await getMenuCatalog();
 
