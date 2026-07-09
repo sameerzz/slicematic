@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SliceMatic
 
 SliceMatic is a Next.js pizza-ordering website for a single-outlet pizza brand in New Ashok Nagar. Customers can build an order, review pricing, confirm payment mode, and place the order. Staff can sign in to an admin dashboard to view order and revenue analytics.
@@ -156,3 +157,6 @@ npm.cmd run typecheck
 npm.cmd run test
 npm.cmd run build
 ```
+=======
+THanks
+>>>>>>> 73bef2cf7f559d3c349cbfe7dee487f7298faa84
